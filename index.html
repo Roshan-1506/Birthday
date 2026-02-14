@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday Kabita ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; font-family:'Poppins', sans-serif; }
+
+    body {
+  min-height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:flex-start; /* changed from center */
+  padding:60px 0; /* added spacing top & bottom */
+  background: linear-gradient(-45deg,#ff9a9e,#fad0c4,#fbc2eb,#a18cd1);
+  background-size:400% 400%;
+  animation: gradientBG 12s ease infinite;
+  overflow-x:hidden; /* allow vertical scroll */
+  overflow-y:auto;
+}
+
+    @keyframes gradientBG {
+      0%{background-position:0% 50%;}
+      50%{background-position:100% 50%;}
+      100%{background-position:0% 50%;}
+    }
+
+    /* INTRO SCREEN */
+    .intro {
+      position:fixed;
+      top:0; left:0;
+      width:100%; height:100%;
+      background:linear-gradient(135deg,#ffdde1,#ee9ca7);
+      display:flex;
+      flex-direction:column;
+      justify-content:center;
+      align-items:center;
+      z-index:10;
+      text-align:center;
+      transition:1s ease;
+    }
+
+    .intro h1 {
+      font-family:'Playfair Display', serif;
+      font-size:3rem;
+      color:white;
+      animation:fadeIn 2s ease forwards;
+      opacity:0;
+    }
+
+    .intro button {
+      margin-top:30px;
+      padding:12px 30px;
+      border:none;
+      border-radius:30px;
+      background:white;
+      color:#e91e63;
+      font-weight:600;
+      cursor:pointer;
+      font-size:1rem;
+      transition:0.3s;
+    }
+
+    .intro button:hover { transform:scale(1.1); }
+
+    .hidden { opacity:0; visibility:hidden; }
+
+    /* MAIN CARD */
+    .card {
+      background:rgba(255,255,255,0.2);
+      backdrop-filter:blur(18px);
+      padding:45px 30px;
+      border-radius:30px;
+      text-align:center;
+      max-width:750px;
+      width:90%;
+      box-shadow:0 25px 60px rgba(0,0,0,0.3);
+      color:white;
+      animation:fadeIn 2s ease;
+    }
+
+    .photo {
+      width:240px;
+      height:300px;
+      border-radius:25px;
+      object-fit:cover;
+      border:5px solid rgba(255,255,255,0.9);
+      margin-bottom:25px;
+      box-shadow:0 20px 40px rgba(0,0,0,0.4);
+      transition:0.5s;
+    }
+
+    .teddy {
+      width:260px;
+      border-radius:20px;
+      margin-top:25px;
+      box-shadow:0 15px 35px rgba(0,0,0,0.35);
+      transition:0.5s;
+    }
+
+    .photo:hover, .teddy:hover { transform:scale(1.05); }
+
+    h2 {
+      font-family:'Playfair Display', serif;
+      font-size:3rem;
+      margin-bottom:20px;
+    }
+
+    p {
+      font-size:1.1rem;
+      line-height:1.8;
+      margin-bottom:12px;
+    }
+
+    .heart {
+      font-size:2.5rem;
+      animation:heartbeat 1.5s infinite;
+      margin:15px 0;
+    }
+
+    @keyframes heartbeat {
+      0%,100%{transform:scale(1);} 50%{transform:scale(1.3);} }
+
+    .footer { margin-top:20px; font-size:1rem; }
+
+    /* FLOATING HEARTS */
+    .floating-heart {
+      position:fixed;
+      bottom:-20px;
+      font-size:20px;
+      animation: floatUp 8s linear infinite;
+      opacity:0.8;
+    }
+
+    @keyframes floatUp {
+      0%{ transform:translateY(0); opacity:1; }
+      100%{ transform:translateY(-110vh); opacity:0; }
+    }
+
+    @keyframes fadeIn { to { opacity:1; } }
+  </style>
+</head>
+<body>
+
+  <!-- INTRO -->
+  <div class="intro" id="intro">
+    <h1>Happy Birthday Kabita 💗</h1>
+    <button onclick="startSurprise()">Open Your Surprise 💌</button>
+  </div>
+
+  <!-- MAIN CONTENT -->
+  <div class="card">
+    <img src="kabita.jpg" alt="Kabita" class="photo" />
+
+    <h2>My Beautiful Kabita ❤️</h2>
+
+    <p>Today is special because you were born on this day.</p>
+    <p>Your smile brings calm to my chaos and warmth to my world.</p>
+    <p>You are elegance, strength, kindness, and love — all in one beautiful soul.</p>
+    <p>I feel lucky every single day that you are part of my life.</p>
+
+    <div class="heart">💖</div>
+
+    <p>May your life always be filled with happiness, success, peace, and endless love.</p>
+
+    <!-- TEDDY IMAGE -->
+    <img src="teddy.jpg" alt="Cute Teddy" class="teddy" />
+
+    <div class="footer">Forever yours,<br>Roshan ❤️</div>
+  </div>
+
+  <!-- MUSIC -->
+  <audio id="bgMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+  </audio>
+
+  <script>
+    function startSurprise(){
+      document.getElementById('intro').classList.add('hidden');
+      const music = document.getElementById('bgMusic');
+      music.play();
+    }
+
+    // Floating hearts
+    setInterval(() => {
+      const heart = document.createElement('div');
+      heart.classList.add('floating-heart');
+      heart.innerHTML = '💗';
+      heart.style.left = Math.random()*100 + 'vw';
+      heart.style.fontSize = (Math.random()*20+15)+'px';
+      heart.style.animationDuration = (Math.random()*5+5)+'s';
+      document.body.appendChild(heart);
+      setTimeout(()=>{ heart.remove(); },8000);
+    },500);
+  </script>
+
+</body>
+</html>
